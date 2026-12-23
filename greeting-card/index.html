@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#11110f"><meta name="description" content="Небольшое напоминание о том, что жизнь состоит из прекрасных мелочей.">
+<meta name="theme-color" content="#171713"><meta name="color-scheme" content="dark"><meta name="description" content="Небольшое напоминание о том, что жизнь состоит из прекрасных мелочей.">
 <meta property="og:title" content="Привет. Хорошо, что ты здесь."><meta property="og:description" content="Маленькое цифровое пространство с большим количеством тепла."><meta property="og:type" content="website">
 <title>Привет — хорошо, что ты здесь</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"></head>
-<body><div class="noise" aria-hidden="true"></div><div class="cursor-glow" aria-hidden="true"></div>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><meta name="robots" content="index,follow"><link rel="stylesheet" href="./style.css"></head>
+<body><a class="skip-link" href="#main">Перейти к содержимому</a><div class="noise" aria-hidden="true"></div><div class="cursor-glow" aria-hidden="true"></div>
 <header class="header"><a class="brand" href="#top" aria-label="На главную"><span class="brand-mark">✳</span><span>ПРОСТО<br>ПРИВЕТ</span></a>
 <nav class="nav" id="nav" aria-label="Основная навигация"><a href="#about">Идея</a><a href="#moments">Моменты</a><a href="#note">Напоследок</a></nav>
 <a class="header-link" href="#note">Оставить суету <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
-<main id="top">
+<main id="main"><span id="top" class="anchor-target" aria-hidden="true"></span>
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> НЕБОЛЬШОЕ МЕСТО В ИНТЕРНЕТЕ <span class="live-dot"></span></div>
 <h1>Привет.<br>Как <em>хорошо,</em><br>что ты <span class="here">здесь<span class="here-dot">.</span></span></h1>
 <div class="hero-bottom"><p>Никаких важных новостей.<br>Просто повод на секунду остановиться<br>и вспомнить, что всё не зря.</p><a class="round-link" href="#about" aria-label="Листать вниз"><span>ЛИСТАЙ<br>НЕ СПЕША</span><b>↓</b></a></div></div>
@@ -23,6 +23,6 @@
 <article class="moment-card card-coffee reveal"><div class="card-top"><span>№ 001</span><span>МЕДЛЕННОЕ УТРО</span></div><div class="coffee-illustration"><div class="coffee-shadow"></div><div class="coffee-cup"><div class="coffee-liquid"></div><div class="coffee-handle"></div></div><div class="steam steam-one"></div><div class="steam steam-two"></div></div><div class="card-bottom"><h3>Первый глоток</h3><span>☼</span></div><p>Когда день ещё ничего от тебя не хочет.</p></article>
 <article class="moment-card card-sky reveal"><div class="card-top"><span>№ 002</span><span>БЕЗ ПЛАНА</span></div><div class="sky-illustration"><div class="moon"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="sky-star s1">✦</div><div class="sky-star s2">✧</div><div class="sky-star s3">✦</div></div><div class="card-bottom"><h3>Смотреть на небо</h3><span>✳</span></div><p>У мира удивительно красивый потолок.</p></article>
 <article class="moment-card card-music reveal"><div class="card-top"><span>№ 003</span><span>СВОЙ РИТМ</span></div><div class="music-illustration"><div class="vinyl"><div class="vinyl-center">♫</div></div><div class="music-note n1">♪</div><div class="music-note n2">♫</div></div><div class="card-bottom"><h3>Любимая песня</h3><span>♫</span></div><p>Та самая, которую хочется поставить погромче.</p></article></div></section>
-<section class="quote-section reveal" id="note"><div class="quote-mark">“</div><p class="quote-label">НЕБОЛЬШОЕ НАПОМИНАНИЕ</p><blockquote>Тебе не обязательно<br>быть <em>продуктивным,</em><br>чтобы заслужить хороший день.</blockquote><button class="surprise-button" id="surpriseButton"><span>Мне нужно это услышать</span><b>↗</b></button><p class="surprise-message" id="surpriseMessage" aria-live="polite">Ты уже достаточно. Правда.</p><div class="quote-decoration">✳</div></section>
+<section class="quote-section reveal" id="note"><div class="quote-mark">“</div><p class="quote-label">НЕБОЛЬШОЕ НАПОМИНАНИЕ</p><blockquote>Тебе не обязательно<br>быть <em>продуктивным,</em><br>чтобы заслужить хороший день.</blockquote><button class="surprise-button" id="surpriseButton" type="button"><span>Мне нужно это услышать</span><b>↗</b></button><p class="surprise-message" id="surpriseMessage" aria-live="polite" aria-atomic="true">Ты уже достаточно. Правда.</p><div class="quote-decoration">✳</div></section>
 </main><footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">✳</span><span>ПРОСТО<br>ПРИВЕТ</span></a><p>Сделано без особого повода.<br>Но с хорошим намерением.</p><a class="back-top" href="#top">В НАЧАЛО ↑</a><div class="footer-bottom"><span>© 2026 — МАЛЕНЬКИЕ ВЕЩИ</span><span>БЕРЕГИ СЕБЯ. И ДО ВСТРЕЧИ.</span></div></footer>
 <script src="./script.js"></script></body></html>
