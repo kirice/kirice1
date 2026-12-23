@@ -14,6 +14,12 @@ menuToggle?.addEventListener("click",()=>{
 });
 
 nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+document.addEventListener("click",event=>{
+  if(nav?.classList.contains("open") && !nav.contains(event.target) && !menuToggle?.contains(event.target)) closeMenu();
+});
+window.addEventListener("resize",()=>{
+  if(window.innerWidth>640) closeMenu();
+},{passive:true});
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape" && nav?.classList.contains("open")){
     closeMenu();
@@ -125,7 +131,16 @@ shareButton?.addEventListener("click",async()=>{
       await navigator.clipboard.writeText(window.location.href);
       if(shareStatus)shareStatus.textContent="Ссылка скопирована.";
     }else{
-      if(shareStatus)shareStatus.textContent="Скопируй адрес сайта из строки браузера.";
+      const temporary=document.createElement("textarea");
+      temporary.value=window.location.href;
+      temporary.setAttribute("readonly","");
+      temporary.style.position="fixed";
+      temporary.style.opacity="0";
+      document.body.appendChild(temporary);
+      temporary.select();
+      const copied=document.execCommand("copy");
+      temporary.remove();
+      if(shareStatus)shareStatus.textContent=copied?"Ссылка скопирована.":"Скопируй адрес сайта из строки браузера.";
     }
   }catch(error){
     if(error?.name!=="AbortError" && shareStatus){
