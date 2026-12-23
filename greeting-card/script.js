@@ -175,5 +175,28 @@ shareButton?.addEventListener("click",async()=>{
   }
 });
 
+/* Переключатель темы с сохранением выбора на устройстве */
+const themeToggle=document.querySelector("#themeToggle");
+const themeColor=document.querySelector('meta[name="theme-color"]');
+function applyTheme(theme){
+  const light=theme==="light";
+  document.documentElement.dataset.theme=light?"light":"dark";
+  themeToggle?.setAttribute("aria-pressed",String(light));
+  if(themeToggle)themeToggle.textContent=light?"ТЁМНАЯ ТЕМА ◑":"СВЕТЛАЯ ТЕМА ◐";
+  themeColor?.setAttribute("content",light?"#f1eee6":"#171713");
+}
+let savedTheme="dark";
+try{
+  savedTheme=localStorage.getItem("greeting-card-theme")==="light"?"light":"dark";
+}catch(error){
+  /* Сайт работает и без доступа к локальному хранилищу. */
+}
+applyTheme(savedTheme);
+themeToggle?.addEventListener("click",()=>{
+  const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+  applyTheme(next);
+  try{localStorage.setItem("greeting-card-theme",next);}catch(error){}
+});
+
 const year=document.querySelector("#currentYear");
 if(year)year.textContent=String(new Date().getFullYear());
