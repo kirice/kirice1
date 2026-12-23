@@ -1,0 +1,31 @@
+name: Greeting card checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "greeting-card/**"
+      - ".github/workflows/greeting-card-checks.yml"
+  pull_request:
+    paths:
+      - "greeting-card/**"
+      - ".github/workflows/greeting-card-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check greeting-card/script.js
+      - name: Run website smoke tests
+        run: node --test greeting-card/tests/smoke-check.mjs
