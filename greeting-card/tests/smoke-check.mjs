@@ -78,3 +78,23 @@ test("the hidden star is keyboard-accessible and reveals its message", () => {
   assert.match(js, /secretNote\.hidden=false/);
   assert.match(css, /\.secret-star:focus-visible/);
 });
+
+test("personal card creator is present and safely handles shareable content", () => {
+  const creator = read("create.html");
+  const creatorJs = read("create.js");
+  const creatorCss = read("create.css");
+  assert.ok(existsSync(join(root, "create.html")));
+  assert.ok(existsSync(join(root, "create.js")));
+  assert.ok(existsSync(join(root, "create.css")));
+  assert.match(html, /href="\.\/create\.html"/);
+  assert.match(creator, /maxlength="240"/);
+  assert.match(creator, /name="mood" value="warm"/);
+  assert.match(creator, /id="cardResult"[^>]*hidden/);
+  assert.match(creatorJs, /searchParams\.set\("message"/);
+  assert.match(creatorJs, /searchParams\.set\("mood"/);
+  assert.match(creatorJs, /resultMessage\.textContent=safeMessage/);
+  assert.match(creatorJs, /slice\(0,maxLength\)/);
+  assert.match(creatorJs, /Object\.hasOwn\(moodInfo,value\)/);
+  assert.doesNotMatch(creatorJs, /innerHTML\s*=/);
+  assert.match(creatorCss, /@media\(max-width:640px\)/);
+});
