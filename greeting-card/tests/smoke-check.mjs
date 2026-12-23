@@ -59,3 +59,12 @@ test("required static assets and custom 404 page exist", () => {
   assert.match(html, /href="\.\/style\.css"/);
   assert.match(html, /src="\.\/script\.js"/);
 });
+
+
+test("theme toggle is accessible and has persistent-theme support", () => {
+  assert.match(html, /id="themeToggle"[^>]*aria-pressed="false"/);
+  assert.match(js, /localStorage\.getItem\(["']greeting-card-theme["']\)/);
+  assert.match(js, /localStorage\.setItem\(["']greeting-card-theme["']/);
+  assert.match(js, /themeToggle\?\.addEventListener\(["']click["']/);
+  assert.match(css, /html\[data-theme="light"\]/);
+});
