@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171713">
+<meta name="description" content="Создай маленькую открытку с личным пожеланием и отправь её тому, кто важен.">
+<meta property="og:title" content="Маленькая открытка — Просто привет">
+<meta property="og:description" content="Несколько слов, которые хочется кому-то подарить.">
+<meta property="og:type" content="website">
+<title>Создать открытку — Просто привет</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./create.css">
+</head>
+<body class="create-page">
+<div class="noise" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header create-header">
+<a class="brand" href="./index.html" aria-label="На главную"><span class="brand-mark">✳</span><span>ПРОСТО<br>ПРИВЕТ</span></a>
+<a class="header-link" href="./index.html">На главную <span>↗</span></a>
+</header>
+<main id="main" class="create-main">
+<div class="create-intro">
+<p class="create-kicker">МАЛЕНЬКИЙ ЖЕСТ · БОЛЬШОЕ ТЕПЛО</p>
+<h1>Несколько слов.<br><em>Для кого-то.</em></h1>
+<p class="create-lead">Иногда короткое сообщение может стать чьей-то хорошей частью дня.</p>
+</div>
+<section class="creator-panel" id="creatorPanel" aria-labelledby="formTitle">
+<div class="creator-heading"><span>01 / СОЗДАЙ СВОЁ</span><span>БЕЗ ЛИШНЕГО</span></div>
+<h2 id="formTitle">Что хочется сказать?</h2>
+<form id="cardForm">
+<label class="field-label" for="cardMessage">Твоё пожелание</label>
+<textarea id="cardMessage" name="message" maxlength="240" rows="4" placeholder="Например: пусть у тебя сегодня всё сложится чуть лучше, чем ты ожидаешь…" required></textarea>
+<div class="field-meta"><span>До 240 символов</span><span id="charCount">0 / 240</span></div>
+<fieldset class="mood-field">
+<legend>Выбери настроение</legend>
+<label class="mood-option"><input type="radio" name="mood" value="warm" checked><span class="mood-swatch mood-warm">☀</span><span><b>Тепло</b><small>Нежно и по-доброму</small></span></label>
+<label class="mood-option"><input type="radio" name="mood" value="calm"><span class="mood-swatch mood-calm">☾</span><span><b>Спокойствие</b><small>Тихая поддержка</small></span></label>
+<label class="mood-option"><input type="radio" name="mood" value="brave"><span class="mood-swatch mood-brave">✦</span><span><b>Смелость</b><small>Немного веры в себя</small></span></label>
+<label class="mood-option"><input type="radio" name="mood" value="joy"><span class="mood-swatch mood-joy">✳</span><span><b>Радость</b><small>Легко и с улыбкой</small></span></label>
+</fieldset>
+<p class="privacy-note">Текст станет частью ссылки, чтобы открытка открывалась у получателя. Не добавляй сюда личные или конфиденциальные данные.</p>
+<button class="create-submit" type="submit">СОЗДАТЬ ОТКРЫТКУ <span>↗</span></button>
+</form>
+</section>
+<section class="card-result" id="cardResult" aria-live="polite" hidden>
+<div class="result-topline"><span>ТЕБЕ ПЕРЕДАЮТ НЕЧТО ХОРОШЕЕ</span><span id="resultMood">ТЕПЛО</span></div>
+<div class="result-art" id="resultArt" data-mood="warm"><span class="result-symbol" id="resultSymbol">✳</span><span class="result-orbit"></span></div>
+<p class="result-label">НЕБОЛЬШОЕ ПОЖЕЛАНИЕ</p>
+<blockquote class="result-message" id="resultMessage"></blockquote>
+<p class="result-signoff">Пусть это останется с тобой. ✨</p>
+<div class="result-actions">
+<button class="create-submit" id="copyCardLink" type="button">СКОПИРОВАТЬ ССЫЛКУ <span>↗</span></button>
+<button class="secondary-action" id="shareCard" type="button">Поделиться</button>
+</div>
+<p class="result-status" id="resultStatus" role="status" aria-live="polite"></p>
+<button class="make-another" id="makeAnother" type="button">← Создать другую открытку</button>
+</section>
+<a class="back-home" href="./index.html">← Вернуться на главную</a>
+</main>
+<footer class="create-footer"><span>© <span id="createYear">2026</span> — ПРОСТО ПРИВЕТ</span><span>СДЕЛАНО БЕЗ ОСОБОГО ПОВОДА</span></footer>
+<script src="./create.js"></script>
+</body>
+</html>
