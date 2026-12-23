@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171713">
+  <meta name="robots" content="noindex,follow">
+  <title>Страница потерялась — Просто привет</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .not-found{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:12vh 12vw;position:relative;overflow:hidden}
+    .not-found-code{font:10px var(--mono);letter-spacing:.18em;color:var(--lime);margin-bottom:34px}
+    .not-found h1{font-size:clamp(76px,15vw,190px);margin:0 0 25px;line-height:.85}
+    .not-found h1 em{color:var(--orange);font-family:var(--serif);font-weight:500}
+    .not-found p{max-width:390px;color:#b9b6ac;font-size:14px;line-height:1.9;margin:0 0 35px}
+    .not-found a{display:inline-flex;align-items:center;gap:28px;border:1px solid #77786a;border-radius:100px;padding:15px 20px;font-size:11px;transition:.25s}
+    .not-found a:hover{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:translateY(-3px)}
+    .not-found a span{color:var(--lime);font-size:18px}
+    .not-found a:hover span{color:var(--ink)}
+    .not-found-star{position:absolute;right:15%;top:24%;font-size:clamp(100px,23vw,300px);color:#d7f36a12;animation:spin 50s linear infinite;pointer-events:none}
+    @media(max-width:640px){.not-found{padding:10vh 25px}.not-found p{font-size:13px}.not-found-star{right:-12%;top:17%}}
+    @media(prefers-reduced-motion:reduce){.not-found-star{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main class="not-found">
+    <div class="not-found-star" aria-hidden="true">✳</div>
+    <div class="not-found-code">ОШИБКА 404 / ТАКОЙ СТРАНИЦЫ НЕТ</div>
+    <h1>Кажется,<br><em>потерялись.</em></h1>
+    <p>Похоже, этой страницы здесь нет. Ничего страшного — иногда полезно немного сбиться с маршрута.</p>
+    <a href="./"><span>↖</span> Вернуться туда, где хорошо</a>
+  </main>
+</body>
+</html>
