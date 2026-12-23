@@ -43,8 +43,8 @@ if("IntersectionObserver" in window){
 }
 
 const glow=document.querySelector(".cursor-glow");
-const finePointer=window.matchMedia?.("(pointer:fine)").matches;
-const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+const finePointer=window.matchMedia?.("(pointer:fine)")?.matches ?? false;
+const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
 if(glow && finePointer && !reduceMotion){
   window.addEventListener("pointermove",event=>{
     glow.style.left=event.clientX+"px";
@@ -118,34 +118,58 @@ document.querySelector("#surpriseButton")?.addEventListener("click",()=>{
   }
 });
 
-/* Поделиться: системное меню телефона или копирование ссылки */
+/* Поделиться: системное меню телефона или надёжное запасное копирование */
 const shareButton=document.querySelector("#shareButton");
 const shareStatus=document.querySelector("#shareStatus");
-shareButton?.addEventListener("click",async()=>{
-  const shareData={title:document.title,text:"Небольшое место в интернете. Просто привет.",url:window.location.href};
+
+async function copyCurrentLink(){
   try{
-    if(navigator.share){
-      await navigator.share(shareData);
-      if(shareStatus)shareStatus.textContent="Спасибо, что делишься.";
-    }else if(navigator.clipboard?.writeText){
+    if(navigator.clipboard?.writeText){
       await navigator.clipboard.writeText(window.location.href);
-      if(shareStatus)shareStatus.textContent="Ссылка скопирована.";
-    }else{
-      const temporary=document.createElement("textarea");
-      temporary.value=window.location.href;
-      temporary.setAttribute("readonly","");
-      temporary.style.position="fixed";
-      temporary.style.opacity="0";
-      document.body.appendChild(temporary);
-      temporary.select();
-      const copied=document.execCommand("copy");
-      temporary.remove();
-      if(shareStatus)shareStatus.textContent=copied?"Ссылка скопирована.":"Скопируй адрес сайта из строки браузера.";
+      return true;
     }
   }catch(error){
-    if(error?.name!=="AbortError" && shareStatus){
-      shareStatus.textContent="Не получилось поделиться. Попробуй скопировать ссылку.";
+    /* Продолжаем к запасному способу копирования. */
+  }
+
+  const temporary=document.createElement("textarea");
+  temporary.value=window.location.href;
+  temporary.setAttribute("readonly","");
+  temporary.style.position="fixed";
+  temporary.style.opacity="0";
+  temporary.style.pointerEvents="none";
+  document.body.appendChild(temporary);
+  temporary.select();
+  temporary.setSelectionRange(0,temporary.value.length);
+  let copied=false;
+  try{
+    copied=document.execCommand("copy");
+  }catch(error){
+    copied=false;
+  }
+  temporary.remove();
+  return copied;
+}
+
+shareButton?.addEventListener("click",async()=>{
+  const shareData={title:document.title,text:"Небольшое место в интернете. Просто привет.",url:window.location.href};
+
+  if(navigator.share){
+    try{
+      await navigator.share(shareData);
+      if(shareStatus)shareStatus.textContent="Спасибо, что делишься.";
+      return;
+    }catch(error){
+      if(error?.name==="AbortError")return;
+      /* Если системное меню не сработало, пробуем скопировать ссылку. */
     }
+  }
+
+  const copied=await copyCurrentLink();
+  if(shareStatus){
+    shareStatus.textContent=copied
+      ?"Ссылка скопирована."
+      :"Не удалось скопировать автоматически. Скопируй адрес сайта из строки браузера.";
   }
 });
 
