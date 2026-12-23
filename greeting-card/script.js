@@ -198,5 +198,21 @@ themeToggle?.addEventListener("click",()=>{
   try{localStorage.setItem("greeting-card-theme",next);}catch(error){}
 });
 
+/* Маленький секрет в звёздочке */
+const secretButton=document.querySelector("#secretButton");
+const secretNote=document.querySelector("#secretNote");
+secretButton?.addEventListener("click",()=>{
+  if(!secretNote)return;
+  secretNote.hidden=false;
+  secretButton.setAttribute("aria-label","Секрет найден");
+  secretButton.classList.add("found");
+  if(!reduceMotion && typeof secretNote.animate==="function"){
+    secretNote.animate(
+      [{opacity:0,transform:"translateY(8px) scale(.97)"},{opacity:1,transform:"translateY(0) scale(1)"}],
+      {duration:420,easing:"ease-out"}
+    );
+  }
+});
+
 const year=document.querySelector("#currentYear");
 if(year)year.textContent=String(new Date().getFullYear());
