@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js");
+
 const menuToggle=document.querySelector("#menuToggle");
 const nav=document.querySelector("#nav");
 
