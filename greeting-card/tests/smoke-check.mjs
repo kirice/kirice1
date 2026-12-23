@@ -68,3 +68,13 @@ test("theme toggle is accessible and has persistent-theme support", () => {
   assert.match(js, /themeToggle\?\.addEventListener\(["']click["']/);
   assert.match(css, /html\[data-theme="light"\]/);
 });
+
+
+test("the hidden star is keyboard-accessible and reveals its message", () => {
+  assert.match(html, /id="secretButton"[^>]*aria-label="Найти маленький секрет"/);
+  assert.match(html, /id="secretNote"[^>]*aria-live="polite"/);
+  assert.match(html, /id="secretNote"[^>]*hidden/);
+  assert.match(js, /secretButton\?\.addEventListener\(["']click["']/);
+  assert.match(js, /secretNote\.hidden=false/);
+  assert.match(css, /\.secret-star:focus-visible/);
+});
