@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171525">
+  <meta name="description" content="Небольшое место, чтобы просто сказать: привет.">
+  <title>Привет — хорошего тебе дня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="orb orb-one" aria-hidden="true"></div>
+  <div class="orb orb-two" aria-hidden="true"></div>
+  <main class="stage">
+    <div class="topline"><span class="sparkle">✳</span><span>МАЛЕНЬКАЯ ПАУЗА В БОЛЬШОМ МИРЕ</span></div>
+    <section class="greeting" aria-labelledby="title">
+      <div class="eyebrow"><span></span> РАДЫ, ЧТО ТЫ ЗДЕСЬ <span></span></div>
+      <h1 id="title">Привет<span class="comma">,</span><br><em>этот мир</em> стал<br>чуть теплее.</h1>
+      <p class="lead">Иногда не нужен особенный повод.<br>Просто хочется пожелать тебе хорошего дня.</p>
+      <button class="hello-button" id="helloButton" type="button">
+        <span>Поймать момент</span><span class="arrow">↗</span>
+      </button>
+      <p class="note" id="note" aria-live="polite">Пусть сегодня случится что-то хорошее.</p>
+    </section>
+    <div class="bottomline"><span>СДЕЛАНО С ТЕПЛОМ</span><span class="bottom-star">✦</span><span>ИЗ НИЧЕГО, НО С ЛЮБОВЬЮ</span></div>
+  </main>
+  <script src="./script.js"></script>
+</body>
+</html>
