@@ -49,3 +49,14 @@ html[data-theme="light"] .share-status{color:#687d22}
 html[data-theme="light"] .theme-button{color:#55564e}
 html[data-theme="light"] .theme-button:hover{color:#687d22}
 @media(max-width:640px){.theme-button{font-size:7px}}
+
+
+/* Скрытая звёздочка и найденное послание */
+.secret-star{font-family:inherit;border:0;background:transparent;padding:8px;cursor:pointer;line-height:1;transition:transform .35s ease,color .25s ease,filter .25s ease}
+.secret-star:hover,.secret-star:focus-visible{transform:rotate(35deg) scale(1.35);filter:drop-shadow(0 0 9px var(--lime))}
+.secret-star.found{color:var(--orange);transform:rotate(45deg) scale(1.25)}
+.secret-note{position:absolute;z-index:4;right:4%;bottom:16%;max-width:220px;padding:13px 16px;border:1px solid #d7f36a66;border-radius:12px;background:#171713eF;color:#e9e5db;font:italic 13px/1.6 var(--serif);box-shadow:0 12px 40px #0003}
+.secret-note[hidden]{display:none}
+html[data-theme="light"] .secret-note{background:#f1eeeef2;color:#25251f;border-color:#687d2266}
+@media(max-width:640px){.secret-note{right:0;bottom:10%;max-width:190px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.secret-star{transition:none}}
